@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hashspray"
+dynamic = ["version"]
+description = "Spray a known NT hash (or a list) across a user list to find hash/password reuse (Kerberos or SMB)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Martin Menabue" }]
+keywords = ["active-directory", "kerberos", "smb", "ntlm", "pass-the-hash", "pentest", "ctf", "hackthebox"]
+dependencies = [
+    "impacket>=0.11.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/MartinMenabue/hashspray"
+Issues = "https://github.com/MartinMenabue/hashspray/issues"
+
+[project.scripts]
+hashspray = "hashspray:main"
+
+[tool.setuptools]
+py-modules = ["hashspray"]
+
+[tool.setuptools.dynamic]
+version = { attr = "hashspray.__version__" }

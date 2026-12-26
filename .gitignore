@@ -1,0 +1,9 @@
+users.txt
+hashes.txt
+impacket/
+__pycache__/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
